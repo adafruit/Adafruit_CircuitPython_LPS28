@@ -57,7 +57,7 @@ _INTERRUPT_CFG = const(0x0B)
 _FIFO_CTRL = const(0x14)
 _FIFO_WTM = const(0x15)
 _REF_P = const(0x16)
-_RPDS = const(0x18)
+_RPDS = const(0x1A)
 _INT_SOURCE = const(0x24)
 _FIFO_STATUS1 = const(0x25)
 _FIFO_STATUS2 = const(0x26)
@@ -124,7 +124,7 @@ class LPS28:
     _int_open_drain = RWBits(1, _CTRL_REG3, 1)
     trigger_one_shot = RWBits(1, _CTRL_REG2, 0)
     """Start a one-shot pressure measurement"""
-    threshold_pressure = UnaryStruct(_THS_P, ">H")
+    threshold_pressure = UnaryStruct(_THS_P, "<H")
     """Pressure threshold for interrupt generation (16-bit value)"""
     full_scale_mode = RWBits(1, _CTRL_REG2, 6)
     """Enable full-scale mode (False = 1260 hPa, True = 4060 hPa)"""
@@ -161,9 +161,9 @@ class LPS28:
     _fifo_mode = RWBits(3, _FIFO_CTRL, 0)
     fifo_watermark = UnaryStruct(_FIFO_WTM, "B")
     """FIFO watermark threshold (0-127 samples)"""
-    reference_pressure = UnaryStruct(_REF_P, ">h")
+    reference_pressure = UnaryStruct(_REF_P, "<h")
     """Reference pressure value (16-bit)"""
-    pressure_offset = UnaryStruct(_RPDS, ">h")
+    pressure_offset = UnaryStruct(_RPDS, "<h")
     """Pressure offset adjustment (16-bit)"""
     data_ready_pulse = RWBits(1, _CTRL_REG4, 6)
     """Data-ready interrupt as a pulse"""
