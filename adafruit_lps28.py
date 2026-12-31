@@ -142,11 +142,11 @@ class LPS28:
     """Enable auto-zeroing of pressure readings"""
     reset_auto_zero = RWBits(1, _INTERRUPT_CFG, 4)
     """Reset auto-zeroing function"""
-    pressure_high = RWBits(1, _INTERRUPT_CFG, 1)
+    pressure_high = RWBits(1, _INTERRUPT_CFG, 0)
     """Enable high-pressure threshold interrupt"""
-    pressure_low = RWBits(1, _INTERRUPT_CFG, 2)
+    pressure_low = RWBits(1, _INTERRUPT_CFG, 1)
     """Enable low-pressure threshold interrupt"""
-    latch_interrupt = RWBits(1, _INTERRUPT_CFG, 3)
+    latch_interrupt = RWBits(1, _INTERRUPT_CFG, 2)
     """Enable latching of interrupt events"""
     int_source = ROUnaryStruct(_INT_SOURCE, "B")
     """Interrupt source flags"""
